@@ -9,7 +9,7 @@
 #
 #	sh scripts/run-toolchains.sh
 #
-# The toolchains go in ~/go-decimal-ubd (the ubd128 fork) and
+# The toolchains go in ~/go-decimal (the ubd128 fork) and
 # ~/go-decimal-base (Marcelo Cantos's XOR-BID toolchain, a worktree of it at
 # 5032fd7754), or wherever GO_DECIMAL_GOROOT and GO_DECIMAL_XORBID_GOROOT
 # point. Each is cloned or updated and rebuilt as needed. Needs git, a C
@@ -17,7 +17,7 @@
 set -eu
 
 cd "$(dirname "$0")/.."
-UBD=${GO_DECIMAL_GOROOT:-$HOME/go-decimal-ubd}
+UBD=${GO_DECIMAL_GOROOT:-$HOME/go-decimal}
 BASE=${GO_DECIMAL_XORBID_GOROOT:-$HOME/go-decimal-base}
 BASE_COMMIT=5032fd7754558a75aabd732083ef2c92bb8a0daa
 export GOROOT_BOOTSTRAP="${GOROOT_BOOTSTRAP:-$(go env GOROOT)}"
@@ -32,7 +32,7 @@ git pull --ff-only
 
 echo "== ubd128 toolchain: $UBD"
 if [ ! -d "$UBD" ]; then
-	git clone --branch ubd128 https://github.com/migueldecimal128/go-decimal-ubd.git "$UBD"
+	git clone --branch ubd128 https://github.com/migueldecimal128/go-decimal.git "$UBD"
 else
 	git -C "$UBD" pull --ff-only
 fi

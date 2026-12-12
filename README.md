@@ -43,7 +43,7 @@ are in [`results/data/`](results/data/).
   predeclared `decimal128` built by a toolchain of their own:
   `go-builtin-decimal128-xorbid`, Marcelo Cantos's toolchain (decimal128 stored
   as XOR-BID, the baseline), and the
-  [ubd128 fork](https://github.com/migueldecimal128/go-decimal-ubd/tree/ubd128)
+  [ubd128 fork](https://github.com/migueldecimal128/go-decimal/tree/ubd128)
   (decimal128 stored as UBD) at each of its inline levels:
   `go-builtin-decimal128-ubd-level1` (every operation a kernel call),
   `go-builtin-decimal128` (level 2, the default) and
@@ -148,26 +148,26 @@ runner fetches the `decimal128-go` and `bid754` modules the first time).
 ```
 cd ~
 git clone https://github.com/migueldecimal128/go-decimal128-app-benchmark.git
-git clone --branch ubd128 https://github.com/migueldecimal128/go-decimal-ubd.git
-cd ~/go-decimal-ubd
+git clone --branch ubd128 https://github.com/migueldecimal128/go-decimal.git
+cd ~/go-decimal
 git worktree add ~/go-decimal-base 5032fd7754558a75aabd732083ef2c92bb8a0daa
 ```
 
 This puts the benchmark in `~/go-decimal128-app-benchmark` and the toolchains
-in `~/go-decimal-ubd` and `~/go-decimal-base`; the steps below use those
+in `~/go-decimal` and `~/go-decimal-base`; the steps below use those
 paths. Anywhere else works too, with the paths changed to match.
 
 **3. Build both toolchains** (a few minutes each):
 
 ```
 export GOROOT_BOOTSTRAP=$(go env GOROOT)
-cd ~/go-decimal-ubd/src  && ./make.bash
+cd ~/go-decimal/src  && ./make.bash
 cd ~/go-decimal-base/src && ./make.bash
-~/go-decimal-ubd/bin/go version    # go1.28-devel_<the ubd128 commit> ...
+~/go-decimal/bin/go version    # go1.28-devel_<the ubd128 commit> ...
 ~/go-decimal-base/bin/go version   # go1.28-devel_5032fd7754 ...
 ```
 
-To pick up later changes to the fork, `git pull` in `~/go-decimal-ubd` and run
+To pick up later changes to the fork, `git pull` in `~/go-decimal` and run
 `./make.bash` again; the runner records the toolchain's commit with every row
 (`+dirty` if its tree has uncommitted changes).
 
@@ -177,7 +177,7 @@ stopped afterwards). Then, from the benchmark's root:
 
 ```
 cd ~/go-decimal128-app-benchmark
-export GO_DECIMAL_GOROOT=~/go-decimal-ubd
+export GO_DECIMAL_GOROOT=~/go-decimal
 export GO_DECIMAL_XORBID_GOROOT=~/go-decimal-base
 export GOFLAGS=-ldflags=-funcalign=64
 

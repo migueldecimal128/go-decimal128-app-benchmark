@@ -7,12 +7,12 @@ application benchmarks (`go-builtin-decimal64` in [`../results/`](../results/RES
 ## Running
 
 They need a toolchain with the decimal types, such as the
-[ubd128 fork](https://github.com/migueldecimal128/go-decimal-ubd/tree/ubd128)
+[ubd128 fork](https://github.com/migueldecimal128/go-decimal/tree/ubd128)
 (`decimal64` stored as XOR-BID64, `decimal128` as UBD):
 
 ```
 cd microbench
-export PATH=~/go-decimal-ubd/bin:$PATH GOTOOLCHAIN=local GOEXPERIMENT=decimal
+export PATH=~/go-decimal/bin:$PATH GOTOOLCHAIN=local GOEXPERIMENT=decimal
 go test -run TestSameValues .                                         # same values at both widths
 go test -run XXX -bench . -ldflags=-funcalign=64 .                    # decimal128 at -d=ubdlevel=2, the default
 go test -run XXX -bench . -ldflags=-funcalign=64 -gcflags=-d=ubdlevel=3 .
